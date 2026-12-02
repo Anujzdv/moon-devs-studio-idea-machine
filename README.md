@@ -2,7 +2,7 @@
 
 A focused release desk for turning a song or film brief into editable YouTube title options, a description, and hashtags. Built for The Moon Devs assessment.
 
-**Delivery status:** application source is provided, deterministic checks have passed, and one genuine Gemini-backed browser generation with text export has been verified locally. The ten-case quality evaluation, public GitHub repository, and hosted working proof remain outstanding. See [the acceptance review](docs/REVIEW.md) for evidence and limits.
+**Delivery status:** application source is provided, deterministic checks have passed, and one genuine Gemini-backed browser generation with text export has been verified locally. The public GitHub repository is available; the ten-case quality evaluation and reviewer-accessible working proof remain outstanding. See [the acceptance review](docs/REVIEW.md) for evidence and limits.
 
 ## 1. Problem and intended users
 
