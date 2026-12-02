@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Idea Machine — The Moon Devs",
-  description: "Turn a music or film brief into an editable YouTube release draft. Built for the space between an idea and its audience.",
+  title: "ReleaseCraft — Music & Film Release Studio",
+  description: "Shape a music or film idea into editable YouTube titles, descriptions, hashtags, and thumbnail artwork.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

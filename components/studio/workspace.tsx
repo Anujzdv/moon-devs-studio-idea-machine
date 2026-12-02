@@ -221,7 +221,7 @@ export function StudioWorkspace() {
     if (!thumbnail) return;
     const link = document.createElement("a");
     link.href = thumbnail.dataUrl;
-    link.download = `moon-release-thumbnail.${thumbnail.mimeType === "image/png" ? "png" : "jpg"}`;
+    link.download = `releasecraft-thumbnail.${thumbnail.mimeType === "image/png" ? "png" : "jpg"}`;
     link.click();
     setAnnouncement("Thumbnail image downloaded.");
   }
@@ -232,7 +232,7 @@ export function StudioWorkspace() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "moon-release-draft.txt";
+    link.download = "releasecraft-draft.txt";
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setAnnouncement("Release package downloaded as a text file.");
@@ -247,7 +247,7 @@ export function StudioWorkspace() {
     <div className={`studio-shell ${focusMode ? "focus-mode" : ""}`}>
       <a className="skip-link" href="#output-heading">Skip to editor</a>
       <header className="site-header">
-        <div className="brand"><span className="brand-mark" aria-hidden="true">m.</span><div><strong>the moon devs.</strong><span>Studio Idea Machine</span></div></div>
+        <div className="brand"><span className="brand-mark" aria-hidden="true">rc</span><div><strong>ReleaseCraft</strong><span>Music &amp; film release desk</span></div></div>
         <div className="header-right"><span className={`service-pill service-${service}`}><span />{service === "ready" ? "AI connected" : service === "checking" ? "Checking AI" : service === "missing" ? "AI setup needed" : "AI unavailable"}</span><span className="session-label">Current session</span></div>
       </header>
       <main className="main-content">

@@ -1,8 +1,23 @@
-# Moon Idea Machine
+# ReleaseCraft
 
-A focused release desk for turning a song or film brief into editable YouTube title options, a description, and hashtags. Built for The Moon Devs assessment.
+A focused creative workspace for turning a music or film brief into editable YouTube titles, descriptions, hashtags, and thumbnail artwork. Built with React, TypeScript, Gemini, and Cloudflare Workers.
 
-**Delivery status:** application source is provided, deterministic checks have passed, and one genuine Gemini-backed browser generation with text export has been verified locally. The public GitHub repository is available; the ten-case quality evaluation and reviewer-accessible working proof remain outstanding. See [the acceptance review](docs/REVIEW.md) for evidence and limits.
+## Demo and review
+
+- **Live app:** [releasecraft.anujzdv.workers.dev](https://releasecraft.anujzdv.workers.dev)
+- **Walkthrough video:** [Watch the project review on Google Drive](https://drive.google.com/file/d/1beawdRlKkzle4t33IsLC-gh12SJXFD19/view?usp=drive_link)
+
+The Drive video must be shared with viewers who have the link for reviewers to open it.
+
+## Screenshots
+
+![ReleaseCraft release editor with editable title, description, hashtags, and YouTube preview](docs/studio-desk.png)
+
+*Release editor and live metadata preview.*
+
+![ReleaseCraft thumbnail workflow and provider quota error state](docs/thumbnail-generation.png)
+
+*Thumbnail workflow, including a recoverable provider quota error that leaves the text draft intact.*
 
 ## 1. Problem and intended users
 
@@ -121,15 +136,11 @@ Automated tests use controlled provider responses to exercise contracts, boundar
 
 Run the ten live cases in [docs/EVALUATION.md](docs/EVALUATION.md) after configuring an authorized key. Record actual model, time, results, and errors; keep confidential briefs out of public artifacts. At least one genuine browser-to-provider generation, followed by edit and export, is required for working proof. A mocked successful response is never a substitute.
 
-## 9. Deployment and submission
+## 9. Deployment
 
-Build with `npm run build`. `npm start` previews the built Worker locally; it does **not** deploy. The Sites pipeline packages and publishes this source using the included hosting manifest and generated Worker artifact. Use server-side secret management to provide `GEMINI_API_KEY` and, if desired, `GEMINI_MODEL` in deployment; do not put them in the source archive or hosting manifest.
+Build with `npm run build`. `npm start` previews the built Worker locally; it does **not** deploy. Deploy the generated Worker with Wrangler and store `GEMINI_API_KEY` using Cloudflare's server-side secret management. Never put API keys in source, the client bundle, or the hosting manifest.
 
-Keep the deployment **owner-private** while testing. Before allowing anonymous public use, add or verify a deployment-wide access and spending boundary. The application's in-memory controls are not a distributed rate limiter or a hard account budget. Reviewers never need access to the server's API key.
-
-After deployment, verify the actual hosted URL with a real generation, editing, and export. Inspect error states and ensure the client bundle and responses contain no credentials. If a public live demo cannot be safely funded, the assessment permits a 1–2 minute screen recording of a working run.
-
-The assessment also requires a **public GitHub repository**. A Sites project, source folder, source archive, or hosted URL alone does not satisfy it. Create a repository with the source, lockfile, documentation, and `.env.example`, excluding secrets and generated artifacts, and record its URL once available.
+The live demo is deployed at [releasecraft.anujzdv.workers.dev](https://releasecraft.anujzdv.workers.dev). The application's in-memory request controls are not a distributed rate limiter or a hard account budget; configure deployment-wide access and spending controls before allowing unrestricted public use.
 
 ## 10. Security and abuse limits
 
